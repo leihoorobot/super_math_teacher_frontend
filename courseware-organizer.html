@@ -1044,7 +1044,7 @@
       <div class="topbar-actions">
         <button onclick="previewHtml()">预览</button>
         <button onclick="showSourceHtml()">查看源码</button>
-        <button class="primary-btn" onclick="downloadHtml()">导出 HTML</button>
+        <button class="primary-btn" onclick="uploadTextbook()">上传教材</button>
       </div>
     </header>
 
@@ -5037,18 +5037,14 @@ ${getGeometry3DModuleScript()}
       document.getElementById("modal-body").appendChild(textarea);
     }
 
-    function downloadHtml() {
+    function uploadTextbook() {
       const html = exportFullHtml();
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "SMT_COURSEWARE_EXPORT", html }, window.location.origin);
+        window.parent.postMessage({ type: "SMT_TEXTBOOK_UPLOAD", html }, window.location.origin);
+        return;
       }
-      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "teaching-interactive-page.html";
-      a.click();
-      URL.revokeObjectURL(url);
+      openModal("上传教材");
+      document.getElementById("modal-body").innerHTML = "<p>请在教师端页面中使用教材整理器上传教材。</p>";
     }
 
     function openModal(title) {
